@@ -1,0 +1,9 @@
+{
+  "name": "summaries",
+  "version": "1.0.0",
+  "description": "Switch a conversation to short, plain, high-level answers",
+  "author": {
+    "name": "Karl Rivest Harnois"
+  },
+  "repository": "https://github.com/KarlHarnois/skills"
+}

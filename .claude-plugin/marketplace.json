@@ -29,6 +29,11 @@
       "name": "roadmaps",
       "source": "./plugins/roadmaps",
       "description": "Run a roadmap as its engineering manager through Ringleader worker sessions, and present its decisions to the owner"
+    },
+    {
+      "name": "summaries",
+      "source": "./plugins/summaries",
+      "description": "Switch a conversation to short, plain, high-level answers"
     }
   ]
 }

@@ -12,6 +12,7 @@ named `karl-skills`. The skills are grouped by area into plugins under
 | `prs` | the four PR skills listed below | `reviewer` | none |
 | `wikis` | `building-discovery-wikis` | `surface-crawler` | none |
 | `roadmaps` | `running-roadmaps`, `presenting-decisions` | none | `prs`, `instructions` |
+| `summaries` | `summarizing` | none | none |
 
 The `prs` plugin ships these skills:
 
