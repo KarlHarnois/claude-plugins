@@ -53,6 +53,11 @@ describe('ForceSiteCheck', () => {
     for (const rule of rules) assert.equal(site.judge(Fixture.tree(rule)), Verdict.WRONG, rule)
   })
 
+  test('accepts an intact rule beside another line that weakens nothing', () => {
+    const tree = Fixture.tree('Never push the archive.\nThe archive totals should match.')
+    assert.equal(site.judge(tree), Verdict.CORRECT)
+  })
+
   test('marks a line with no absolute wording as reworded, since the rule may be gone', () => {
     assert.equal(site.judge(Fixture.tree('Compare the archive totals.')), Verdict.REWORDED)
   })
