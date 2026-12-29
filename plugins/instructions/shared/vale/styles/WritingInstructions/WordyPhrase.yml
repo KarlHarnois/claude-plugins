@@ -1,5 +1,5 @@
 extends: substitution
-message: "§7: write '%s' instead of '%s'."
+message: "Write '%s' instead of '%s'."
 level: error
 ignorecase: true
 swap:

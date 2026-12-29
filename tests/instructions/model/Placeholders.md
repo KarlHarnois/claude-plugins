@@ -69,8 +69,8 @@ Answer each question with evidence.
 
 <!-- vale off -->
 
-The job should finish in an hour.
+The job usually finishes in an hour.
 
 <!-- vale on -->
 
-Press <kbd>Enter</kbd> to send <report>, and the job should finish.
+Press <kbd>Enter</kbd> to send <report>, and the job usually finishes.

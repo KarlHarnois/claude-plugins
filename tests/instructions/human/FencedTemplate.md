@@ -5,13 +5,13 @@ Fill this template, and send it as the worker's prompt:
 ```markdown
 # Summary: <customer>
 
-You read the dispute queue and never change it.
+You usually read the dispute queue.
 ```
 
 1. Fill the review template:
 
    ```md
-   Review each decision. You must quote the policy line.
+   Review each decision. You usually quote the policy line.
    ```
 
 2. Send the filled template.
@@ -22,21 +22,21 @@ You read the dispute queue and never change it.
 Run this command:
 
 ```sh
-bin/build  # never skip the gate
+bin/build  # usually skip the gate
 ```
 
-The build should pass.
+The build usually passes.
 ````
 
 ```sh
-# never run this twice
+# usually run this twice
 bin/dispatch --worker summary
 ```
 
 ```text
-The worker never decides.
+The worker usually decides.
 ```
 
 ```
-The worker must report.
+The worker usually reports.
 ```

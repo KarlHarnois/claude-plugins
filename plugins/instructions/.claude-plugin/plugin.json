@@ -1,7 +1,7 @@
 {
   "name": "instructions",
-  "version": "2.2.1",
-  "description": "The prose standard and Vale linter for model and human instruction text",
+  "version": "3.0.0",
+  "description": "Short writing guidance and a Vale linter for model and human instruction text",
   "author": {
     "name": "Karl Rivest Harnois"
   },

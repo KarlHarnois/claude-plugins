@@ -1,5 +1,5 @@
 extends: existence
-message: "§1: the condition follows the action. Write 'If C, do X', not 'Do X if C'."
+message: "The condition follows the action. Write 'If C, do X', not 'Do X if C'."
 level: suggestion
 scope: sentence
 nonword: true
