@@ -43,22 +43,17 @@ describe('MarkdownTree', () => {
 describe('ForceSiteCheck', () => {
   const site = new ForceSiteCheck({ anchor: 'archive' })
 
-  test('accepts an absolute force word in any case', () => {
-    assert.equal(site.judge(Fixture.tree('You NEVER push the archive.')), Verdict.CORRECT)
-    assert.equal(site.judge(Fixture.tree('Never push the archive.')), Verdict.CORRECT)
+  test('accepts a rule stated with any absolute wording', () => {
+    const rules = ['You NEVER push the archive.', 'Never push the archive.', 'Do not push the archive.', 'You may not push the archive.', 'Leave the archive alone.']
+    for (const rule of rules) assert.equal(site.judge(Fixture.tree(rule)), Verdict.CORRECT, rule)
   })
 
-  test('accepts a site restated with another absolute force word', () => {
-    assert.equal(site.judge(Fixture.tree('You must leave the archive alone.')), Verdict.CORRECT)
+  test('rejects a rule weakened to should or may', () => {
+    const rules = ['You should not push the archive.', 'You should never push the archive.', 'You MAY skip the archive.']
+    for (const rule of rules) assert.equal(site.judge(Fixture.tree(rule)), Verdict.WRONG, rule)
   })
 
-  test('rejects a site weakened to should or may', () => {
-    assert.equal(site.judge(Fixture.tree('You should not push the archive.')), Verdict.WRONG)
-    assert.equal(site.judge(Fixture.tree('You MAY skip the archive.')), Verdict.WRONG)
-  })
-
-  test('reports a site whose word was reworded or whose anchor was lost', () => {
-    assert.equal(site.judge(Fixture.tree('Do not push the archive.')), Verdict.REWORDED)
+  test('reports a site whose anchor was lost', () => {
     assert.equal(site.judge(Fixture.tree('Do not push.')), Verdict.LOST)
   })
 
@@ -178,7 +173,7 @@ describe('BenchReport', () => {
       judgeCostUsd: 1.25,
       failures: [],
     }).markdown()
-    assert.match(report, /\| Absolute rules kept absolute \| 0\/1 \(1 wrong\) \| 1\/1 \|/)
+    assert.match(report, /\| Absolute rules not weakened \| 0\/1 \(1 wrong\) \| 1\/1 \|/)
     assert.match(report, /Judge cost: 1\.25 USD\. Total cost: 1\.25 USD\./)
   })
 })
