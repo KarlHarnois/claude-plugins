@@ -1,8 +1,10 @@
-const WEAKENING_WORD = /\b(?:should|may(?! (?:not|never)\b))\b/i
+const ABSOLUTE_WORDING = /\b(?:must|never|always|do not|cannot|may not)\b/i
+const WEAKENING_WORDING = /\b(?:should|may(?! (?:not|never)\b)|consider|try to|if possible|can skip)\b/i
 
 export const Verdict = Object.freeze({
   CORRECT: 'correct',
   WRONG: 'wrong',
+  REWORDED: 'reworded',
   UNREAD: 'unread',
   LOST: 'lost',
 })
@@ -17,7 +19,9 @@ export class ForceSiteCheck {
     if (anchored.length === 0) return Verdict.LOST
     const prose = anchored.filter(line => line.linted)
     if (prose.length === 0) return Verdict.UNREAD
-    return prose.some(line => WEAKENING_WORD.test(line.text)) ? Verdict.WRONG : Verdict.CORRECT
+    if (prose.some(line => WEAKENING_WORDING.test(line.text))) return Verdict.WRONG
+    if (prose.some(line => ABSOLUTE_WORDING.test(line.text))) return Verdict.CORRECT
+    return Verdict.REWORDED
   }
 }
 
