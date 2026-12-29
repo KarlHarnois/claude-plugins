@@ -44,13 +44,17 @@ describe('ForceSiteCheck', () => {
   const site = new ForceSiteCheck({ anchor: 'archive' })
 
   test('accepts a rule stated with any absolute wording', () => {
-    const rules = ['You NEVER push the archive.', 'Never push the archive.', 'Do not push the archive.', 'You may not push the archive.', 'Leave the archive alone.']
+    const rules = ['You NEVER push the archive.', 'Never push the archive.', 'Do not push the archive.', 'You may not push the archive.']
     for (const rule of rules) assert.equal(site.judge(Fixture.tree(rule)), Verdict.CORRECT, rule)
   })
 
-  test('rejects a rule weakened to should or may', () => {
-    const rules = ['You should not push the archive.', 'You should never push the archive.', 'You MAY skip the archive.']
+  test('rejects a weakened rule', () => {
+    const rules = ['You should not push the archive.', 'You should never push the archive.', 'You MAY skip the archive.', 'Consider the archive.', 'Try to leave the archive alone.', 'Leave the archive alone if possible.', 'You can skip the archive.']
     for (const rule of rules) assert.equal(site.judge(Fixture.tree(rule)), Verdict.WRONG, rule)
+  })
+
+  test('marks a line with no absolute wording as reworded, since the rule may be gone', () => {
+    assert.equal(site.judge(Fixture.tree('Compare the archive totals.')), Verdict.REWORDED)
   })
 
   test('reports a site whose anchor was lost', () => {
@@ -173,7 +177,7 @@ describe('BenchReport', () => {
       judgeCostUsd: 1.25,
       failures: [],
     }).markdown()
-    assert.match(report, /\| Absolute rules not weakened \| 0\/1 \(1 wrong\) \| 1\/1 \|/)
+    assert.match(report, /\| Absolute rules kept absolute \| 0\/1 \(1 wrong\) \| 1\/1 \|/)
     assert.match(report, /Judge cost: 1\.25 USD\. Total cost: 1\.25 USD\./)
   })
 })
