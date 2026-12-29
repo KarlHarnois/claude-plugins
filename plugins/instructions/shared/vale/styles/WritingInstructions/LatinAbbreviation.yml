@@ -1,5 +1,5 @@
 extends: substitution
-message: "§3: write '%s' instead of '%s'."
+message: "Write '%s' instead of '%s'."
 level: error
 ignorecase: true
 nonword: true

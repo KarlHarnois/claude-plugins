@@ -1,5 +1,5 @@
 extends: occurrence
-message: "§1: this sentence carries more than three commas. Cut the text that §7 would delete. If the sentence keeps more than three commas, split its clauses into sentences, or move its series into a list."
+message: "This sentence has more than three commas. Cut what the reader does not need, split it, or move the series into a list."
 level: suggestion
 scope: sentence
 max: 3

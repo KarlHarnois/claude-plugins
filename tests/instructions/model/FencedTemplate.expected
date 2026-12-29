@@ -1,3 +1,4 @@
-tests/instructions/model/FencedTemplate.md:8:32:suggestion:WritingInstructions.LowercaseAbsoluteForce:§2: Does 'never' state force? If it does, write it in all capitals. If it is in its ordinary sense, leave it.
-tests/instructions/model/FencedTemplate.md:14:30:suggestion:WritingInstructions.LowercaseAbsoluteForce:§2: Does 'must' state force? If it does, write it in all capitals. If it is in its ordinary sense, leave it.
-tests/instructions/model/FencedTemplate.md:28:11:suggestion:WritingInstructions.LowercaseForce:§2: 'should' is a force word in lowercase. If it states force, write it in all capitals. If it is in its ordinary sense, leave it.
+tests/instructions/model/FencedTemplate.md:8:5:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/FencedTemplate.md:14:30:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/FencedTemplate.md:28:11:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/FencedTemplate.md:40:1:warning:WritingInstructions.FenceLabel:This fence has no label. Label a prompt template `markdown`, which the linter reads. Label any other block with its language, or `text`.

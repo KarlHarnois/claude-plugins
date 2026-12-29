@@ -97,8 +97,8 @@ the Vale build, so every machine runs the same version. Apple Silicon Macs
 work. Intel Macs do not, since nixpkgs-unstable dropped them.
 
 Without nix, `make install` stops with `nix not found, see README` before it
-installs anything. If the linter cannot run later, the `instructions` skills
-report the failure and check the text by hand.
+installs anything. If the linter cannot run later, it prints the reason and
+exits with a nonzero code.
 
 ## Testing
 
@@ -119,14 +119,14 @@ This runs two suites, and each has its own target:
 `make validate` runs `claude plugin validate --strict` on the marketplace and
 on every plugin.
 
-### Bench the instruction standard
+### Bench the model instruction skill
 
 ```sh
 make bench BENCH_BASE=master BENCH_HEAD=HEAD BENCH_RUNS=3
 ```
 
-The bench measures how a change to the model instruction standard changes
-what a model writes. It snapshots the standard at both refs and has
+The bench measures how a change to the model instruction skill or its linter
+changes what a model writes. It snapshots the plugin at both refs and has
 `claude -p` apply each snapshot to every case in
 `tests/instructions/bench/cases/`, `BENCH_RUNS` times. It grades each
 rewrite on the known sites of its case and counts its alerts under both

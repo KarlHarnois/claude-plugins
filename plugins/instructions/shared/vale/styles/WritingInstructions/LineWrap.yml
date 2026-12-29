@@ -1,5 +1,5 @@
 extends: script
-message: "§6: this line continues the paragraph or list item on the line above. Join the block's lines into one line."
+message: "This line continues the paragraph or list item on the line above. Join the block's lines into one line."
 level: warning
 scope: raw
 script: |

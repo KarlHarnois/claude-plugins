@@ -1,0 +1,41 @@
+tests/instructions/model/Hedge.md:1:1:warning:WritingInstructions.Hedge:'Consider' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:3:1:warning:WritingInstructions.Hedge:'If needed' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:11:20:warning:WritingInstructions.Hedge:'if necessary' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:11:20:suggestion:WritingInstructions.ConditionLast:The condition follows the action. Write 'If C, do X', not 'Do X if C'.
+tests/instructions/model/Hedge.md:15:20:warning:WritingInstructions.Hedge:'where possible' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:17:19:warning:WritingInstructions.Hedge:'if needed' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:17:19:suggestion:WritingInstructions.ConditionLast:The condition follows the action. Write 'If C, do X', not 'Do X if C'.
+tests/instructions/model/Hedge.md:21:19:warning:WritingInstructions.Hedge:'if needed' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:21:19:suggestion:WritingInstructions.ConditionLast:The condition follows the action. Write 'If C, do X', not 'Do X if C'.
+tests/instructions/model/Hedge.md:23:21:warning:WritingInstructions.Hedge:'where possible' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:25:1:error:WritingInstructions.Contraction:'It’s' is a contraction. Write the full words.
+tests/instructions/model/Hedge.md:25:1:warning:WritingInstructions.Hedge:'It’s a good idea to' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:25:1:suggestion:WritingInstructions.VagueAntecedent:'It’s' opens on a bare pronoun. If its referent is not the previous sentence's subject, name the noun.
+tests/instructions/model/Hedge.md:27:1:warning:WritingInstructions.Hedge:'Generally' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:29:1:warning:WritingInstructions.Hedge:'Usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:31:19:warning:WritingInstructions.Hedge:'where appropriate' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:33:20:warning:WritingInstructions.Hedge:'as appropriate' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:35:19:warning:WritingInstructions.Hedge:'when appropriate' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:37:19:warning:WritingInstructions.Hedge:'as needed' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:39:19:warning:WritingInstructions.Hedge:'if possible' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:39:19:suggestion:WritingInstructions.ConditionLast:The condition follows the action. Write 'If C, do X', not 'Do X if C'.
+tests/instructions/model/Hedge.md:41:5:warning:WritingInstructions.Hedge:'might want to' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:43:1:warning:WritingInstructions.Hedge:'Feel free to' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:45:1:warning:WritingInstructions.Hedge:'Ideally' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:47:19:warning:WritingInstructions.Hedge:'if appropriate' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:47:19:suggestion:WritingInstructions.ConditionLast:The condition follows the action. Write 'If C, do X', not 'Do X if C'.
+tests/instructions/model/Hedge.md:49:19:warning:WritingInstructions.Hedge:'when needed' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:51:19:warning:WritingInstructions.Hedge:'where needed' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:53:19:warning:WritingInstructions.Hedge:'as necessary' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:55:19:warning:WritingInstructions.Hedge:'when necessary' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:57:19:warning:WritingInstructions.Hedge:'where necessary' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:59:19:warning:WritingInstructions.Hedge:'if applicable' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:59:19:suggestion:WritingInstructions.ConditionLast:The condition follows the action. Write 'If C, do X', not 'Do X if C'.
+tests/instructions/model/Hedge.md:61:19:warning:WritingInstructions.Hedge:'when applicable' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:63:19:warning:WritingInstructions.Hedge:'where applicable' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:65:19:warning:WritingInstructions.Hedge:'as applicable' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:67:19:warning:WritingInstructions.Hedge:'when possible' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:71:19:warning:WritingInstructions.Hedge:'whenever needed' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:73:19:warning:WritingInstructions.Hedge:'wherever appropriate' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:75:19:warning:WritingInstructions.Hedge:'whenever possible' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
+tests/instructions/model/Hedge.md:77:19:warning:WritingInstructions.Hedge:'wherever possible' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.

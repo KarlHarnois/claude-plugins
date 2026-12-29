@@ -49,7 +49,10 @@ prepare_copies() {
           -v map="$WORK_DIR/map.$count" -f "$SHARED_DIR/prepare.awk" "$file"
         cat "$WORK_DIR/map.$count" >>"$WORK_DIR/map"
         ;;
-      *) printf '%s\t%s\t0\t0\n' "$file" "$file" >>"$WORK_DIR/map" ;;
+      *)
+        echo "instructions lint: not Markdown, so no rule was applied: $file" >&2
+        printf '%s\t%s\t0\t0\n' "$file" "$file" >>"$WORK_DIR/map"
+        ;;
     esac
   done
 }

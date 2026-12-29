@@ -1,5 +1,5 @@
 extends: existence
-message: "§2: '%s' attaches force to a passive verb. Name the actor and make it the subject."
+message: "'%s' hides who acts. Name the actor and make it the subject."
 level: warning
 ignorecase: true
 tokens:

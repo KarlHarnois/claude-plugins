@@ -1,5 +1,5 @@
 extends: existence
-message: "§7: '%s' announces text instead of stating a rule. Cut it."
+message: "'%s' announces text instead of stating a rule. Cut it."
 level: warning
 ignorecase: true
 tokens:

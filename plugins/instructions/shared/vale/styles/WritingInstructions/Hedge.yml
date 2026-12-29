@@ -1,6 +1,6 @@
 extends: existence
-message: "§2: '%s' states no force. If the force is conditional, write a Conditional sentence. Otherwise, write a force word."
-level: error
+message: "'%s' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly."
+level: warning
 ignorecase: true
 tokens:
   - consider
