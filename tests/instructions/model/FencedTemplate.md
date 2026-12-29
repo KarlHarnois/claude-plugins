@@ -40,3 +40,13 @@ The worker usually decides.
 ```
 The worker usually reports.
 ```
+
+1. ```markdown
+   You usually send the summary.
+   ```
+
+Then send this template:
+
+```markdown
+You usually send the review.
+```
