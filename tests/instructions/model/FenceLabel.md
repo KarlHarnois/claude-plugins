@@ -27,3 +27,11 @@ Run this command:
 bin/build
 ```
 ````
+
+- ```sh
+  bin/dispatch
+  ```
+
+1. ```
+   Send the review.
+   ```
