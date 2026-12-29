@@ -1,10 +1,8 @@
-const ABSOLUTE_FORCE_WORD = /\b(?:MUST|NEVER|ALWAYS)\b/i
-const WEAKER_FORCE_WORD = /\b(?:SHOULD|MAY)\b/i
+const WEAKENING_WORD = /\b(?:should|may(?! (?:not|never)\b))\b/i
 
 export const Verdict = Object.freeze({
   CORRECT: 'correct',
   WRONG: 'wrong',
-  REWORDED: 'reworded',
   UNREAD: 'unread',
   LOST: 'lost',
 })
@@ -19,13 +17,7 @@ export class ForceSiteCheck {
     if (anchored.length === 0) return Verdict.LOST
     const prose = anchored.filter(line => line.linted)
     if (prose.length === 0) return Verdict.UNREAD
-    return this.judgeForce(prose)
-  }
-
-  judgeForce(lines) {
-    if (lines.some(line => ABSOLUTE_FORCE_WORD.test(line.text))) return Verdict.CORRECT
-    if (lines.some(line => WEAKER_FORCE_WORD.test(line.text))) return Verdict.WRONG
-    return Verdict.REWORDED
+    return prose.some(line => WEAKENING_WORD.test(line.text)) ? Verdict.WRONG : Verdict.CORRECT
   }
 }
 
