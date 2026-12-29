@@ -7,7 +7,7 @@ script: |
 
   bullet_item := text.re_compile("^( *)([-*+])([ \t]+|$)")
   ordered_item := text.re_compile("^( *)([0-9]{1,9})([.)])([ \t]+|$)")
-  fence_opener := text.re_compile("^ *(```+|~~~+)")
+  fence_opener := text.re_compile("^ *(?:(?:[-*+]|[0-9]{1,9}[.)])[ \t]+)*(```+|~~~+)")
   front_matter_delimiter := text.re_compile("^---[ \t\r]*$")
   blank := text.re_compile("^[ \t\r]*$")
   thematic_break := text.re_compile("^ *(?:(?:[*][ \t]*){3,}|(?:-[ \t]*){3,}|(?:_[ \t]*){3,})\r?$")
@@ -103,7 +103,8 @@ script: |
       code_indent = indented_code_indent(lines, raw_line)
       if code_indent >= 0 { return true }
       closer = fence_closer(raw_line)
-      return !is_undefined(closer)
+      opens_on_item := !is_undefined(parse_item(raw_line))
+      return !is_undefined(closer) && !opens_on_item
     }
   }
 

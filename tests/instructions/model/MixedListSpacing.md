@@ -176,3 +176,17 @@ Paste this example:
 
 - Commit the fix.
 - Push the branch.
+
+A list that opens with a fence:
+
+- ```sh
+  make build
+  ```
+
+Two lists joined by a blank line:
+
+- Rebuild the cache.
+- Rebuild the index.
+
+- Send the summary.
+- Send the review.

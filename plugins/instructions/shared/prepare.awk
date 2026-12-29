@@ -13,7 +13,7 @@ BEGIN {
 }
 
 function open_fence(line,    marker, info) {
-  if (!match(line, /^ *(`{3,}|~{3,})/)) return
+  if (!match(line, /^ *(([-*+]|[0-9]+[.)])[ \t]+)*(`{3,}|~{3,})/)) return
   marker = substr(line, RSTART, RLENGTH)
   info = tolower(substr(line, RLENGTH + 1))
   fence_indent = match(marker, /[`~]/) - 1
