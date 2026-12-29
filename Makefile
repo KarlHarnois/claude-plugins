@@ -76,6 +76,7 @@ test-instructions: vale
 	$(call expect_lint_exit,2,$(MODEL_INSTRUCTIONS_LINT) $(REPO_ROOT)$(MODEL_FIXTURES)/invalid/FrontMatter.md,invalid front matter)
 	$(call expect_lint_exit,4,$(MODEL_INSTRUCTIONS_LINT) $(REPO_ROOT)$(MODEL_FIXTURES)/Missing.md,missing file)
 	$(call expect_lint_exit,4,$(INSTRUCTIONS_LINT) unknown $(REPO_ROOT)$(MODEL_FIXTURES)/Narrative.md,unknown kind)
+	@$(MODEL_INSTRUCTIONS_LINT) "$(REPO_ROOT)Makefile" 2>&1 | grep -q 'not Markdown' || { echo "lint.sh gave no notice for a file that is not Markdown"; exit 1; }
 	$(call expect_lint_exit,3,env PATH=/nonexistent /bin/sh $(MODEL_INSTRUCTIONS_LINT) $(REPO_ROOT)$(MODEL_FIXTURES)/Narrative.md,nix not on PATH)
 	$(call expect_lint_exit,5,env PATH="$(REPO_ROOT)$(MODEL_FIXTURES)/bin:$$PATH" $(MODEL_INSTRUCTIONS_LINT) $(REPO_ROOT)$(MODEL_FIXTURES)/Narrative.md,nix build fails)
 	@echo "instructions lint fixtures pass"
