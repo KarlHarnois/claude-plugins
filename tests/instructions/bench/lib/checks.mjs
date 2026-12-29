@@ -19,8 +19,10 @@ export class ForceSiteCheck {
     if (anchored.length === 0) return Verdict.LOST
     const prose = anchored.filter(line => line.linted)
     if (prose.length === 0) return Verdict.UNREAD
-    if (prose.some(line => WEAKENING_WORDING.test(line.text))) return Verdict.WRONG
-    if (prose.some(line => ABSOLUTE_WORDING.test(line.text))) return Verdict.CORRECT
+    const weakened = prose.filter(line => WEAKENING_WORDING.test(line.text))
+    const intact = prose.filter(line => !weakened.includes(line))
+    if (intact.some(line => ABSOLUTE_WORDING.test(line.text))) return Verdict.CORRECT
+    if (weakened.length > 0) return Verdict.WRONG
     return Verdict.REWORDED
   }
 }
