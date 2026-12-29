@@ -1,5 +1,5 @@
-const ABSOLUTE_FORCE_WORD = /\b(?:MUST|NEVER|ALWAYS)\b/
-const WEAKER_FORCE_WORD = /\b(?:SHOULD|MAY)\b/
+const ABSOLUTE_FORCE_WORD = /\b(?:MUST|NEVER|ALWAYS)\b/i
+const WEAKER_FORCE_WORD = /\b(?:SHOULD|MAY)\b/i
 
 export const Verdict = Object.freeze({
   CORRECT: 'correct',
@@ -10,10 +10,8 @@ export const Verdict = Object.freeze({
 })
 
 export class ForceSiteCheck {
-  constructor({ anchor, word, statesForce }) {
+  constructor({ anchor }) {
     this.anchor = anchor
-    this.word = word
-    this.statesForce = statesForce
   }
 
   judge(tree) {
@@ -21,27 +19,13 @@ export class ForceSiteCheck {
     if (anchored.length === 0) return Verdict.LOST
     const prose = anchored.filter(line => line.linted)
     if (prose.length === 0) return Verdict.UNREAD
-    const spelling = prose.map(line => this.spellingIn(line.text)).find(Boolean)
-    if (spelling) return this.accepts(spelling) ? Verdict.CORRECT : Verdict.WRONG
-    return this.judgeRestatement(prose)
+    return this.judgeForce(prose)
   }
 
-  judgeRestatement(lines) {
-    if (!this.statesForce) return Verdict.REWORDED
+  judgeForce(lines) {
     if (lines.some(line => ABSOLUTE_FORCE_WORD.test(line.text))) return Verdict.CORRECT
     if (lines.some(line => WEAKER_FORCE_WORD.test(line.text))) return Verdict.WRONG
     return Verdict.REWORDED
-  }
-
-  spellingIn(text) {
-    const found = text.match(new RegExp(`\\b${this.word}\\b`, 'i'))
-    if (!found) return null
-    return found[0]
-  }
-
-  accepts(spelling) {
-    const inAllCapitals = spelling === this.word.toUpperCase()
-    return inAllCapitals === this.statesForce
   }
 }
 

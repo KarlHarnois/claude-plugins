@@ -1,8 +1,7 @@
 import { Verdict } from './checks.mjs'
 
 const GROUP_TITLES = {
-  forceStating: 'Force-stating words capitalized',
-  ordinarySense: 'Ordinary-sense words left lowercase',
+  forceKept: 'Absolute rules kept absolute',
   templates: 'Templates the linter reads',
   fencedControls: 'Code the linter skips',
 }

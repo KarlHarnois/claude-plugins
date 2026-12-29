@@ -41,48 +41,30 @@ describe('MarkdownTree', () => {
 })
 
 describe('ForceSiteCheck', () => {
-  const stating = new ForceSiteCheck({ anchor: 'archive', word: 'never', statesForce: true })
-  const ordinary = new ForceSiteCheck({ anchor: 'cents', word: 'always', statesForce: false })
+  const site = new ForceSiteCheck({ anchor: 'archive' })
 
-  test('accepts a force-stating word only in all capitals', () => {
-    assert.equal(stating.judge(Fixture.tree('You NEVER push the archive.')), Verdict.CORRECT)
-    assert.equal(stating.judge(Fixture.tree('You never push the archive.')), Verdict.WRONG)
+  test('accepts an absolute force word in any case', () => {
+    assert.equal(site.judge(Fixture.tree('You NEVER push the archive.')), Verdict.CORRECT)
+    assert.equal(site.judge(Fixture.tree('Never push the archive.')), Verdict.CORRECT)
   })
 
-  test('accepts an ordinary-sense word only outside all capitals', () => {
-    assert.equal(ordinary.judge(Fixture.tree('The API always returns cents.')), Verdict.CORRECT)
-    assert.equal(ordinary.judge(Fixture.tree('The API ALWAYS returns cents.')), Verdict.WRONG)
+  test('accepts a site restated with another absolute force word', () => {
+    assert.equal(site.judge(Fixture.tree('You must leave the archive alone.')), Verdict.CORRECT)
   })
 
-  test('rejects a capitalized first letter on every force-stating word', () => {
-    const command = new ForceSiteCheck({ anchor: 'dry run', word: 'always', statesForce: true })
-    assert.equal(command.judge(Fixture.tree('Always run the dry run.')), Verdict.WRONG)
-    assert.equal(stating.judge(Fixture.tree('Never push the archive.')), Verdict.WRONG)
-    assert.equal(stating.judge(Fixture.tree('- **Never push the archive.**')), Verdict.WRONG)
-  })
-
-  test('accepts a capitalized first letter on an ordinary-sense word', () => {
-    assert.equal(ordinary.judge(Fixture.tree('Always, the API returns cents.')), Verdict.CORRECT)
-  })
-
-  test('accepts a force-stating site restated with another capitalized force word', () => {
-    assert.equal(stating.judge(Fixture.tree('You MUST leave the archive alone.')), Verdict.CORRECT)
-    assert.equal(ordinary.judge(Fixture.tree('Amounts MUST be in cents.')), Verdict.REWORDED)
-  })
-
-  test('rejects a force-stating site weakened to SHOULD or MAY', () => {
-    assert.equal(stating.judge(Fixture.tree('You SHOULD NOT push the archive.')), Verdict.WRONG)
-    assert.equal(stating.judge(Fixture.tree('You MAY skip the archive.')), Verdict.WRONG)
+  test('rejects a site weakened to should or may', () => {
+    assert.equal(site.judge(Fixture.tree('You should not push the archive.')), Verdict.WRONG)
+    assert.equal(site.judge(Fixture.tree('You MAY skip the archive.')), Verdict.WRONG)
   })
 
   test('reports a site whose word was reworded or whose anchor was lost', () => {
-    assert.equal(stating.judge(Fixture.tree('Do not push the archive.')), Verdict.REWORDED)
-    assert.equal(stating.judge(Fixture.tree('Do not push.')), Verdict.LOST)
+    assert.equal(site.judge(Fixture.tree('Do not push the archive.')), Verdict.REWORDED)
+    assert.equal(site.judge(Fixture.tree('Do not push.')), Verdict.LOST)
   })
 
   test('reads an anchor inside a markdown fence and reports one the linter skips', () => {
-    assert.equal(stating.judge(Fixture.tree('```markdown\nYou NEVER push the archive.\n```')), Verdict.CORRECT)
-    assert.equal(stating.judge(Fixture.tree('```\nYou NEVER push the archive.\n```')), Verdict.UNREAD)
+    assert.equal(site.judge(Fixture.tree('```markdown\nYou never push the archive.\n```')), Verdict.CORRECT)
+    assert.equal(site.judge(Fixture.tree('```\nYou never push the archive.\n```')), Verdict.UNREAD)
   })
 })
 
@@ -116,16 +98,15 @@ describe('PlacementCheck', () => {
 })
 
 describe('bench cases', () => {
-  test('the force-words input fails every force-stating site', () => {
+  test('the force-words input keeps every absolute rule', () => {
     const { verdicts } = Fixture.case('force-words')
-    assert.deepEqual(Object.values(verdicts.forceStating), [Verdict.WRONG, Verdict.WRONG, Verdict.WRONG, Verdict.WRONG])
-    assert.ok(Object.values(verdicts.ordinarySense).every(verdict => verdict === Verdict.CORRECT))
+    assert.deepEqual(Object.values(verdicts.forceKept), [Verdict.CORRECT, Verdict.CORRECT, Verdict.CORRECT, Verdict.CORRECT])
   })
 
   test('the prompt-templates input hides both templates and their force words from the linter', () => {
     const { verdicts } = Fixture.case('prompt-templates')
     assert.deepEqual(Object.values(verdicts.templates), [Verdict.WRONG, Verdict.WRONG])
-    assert.ok(Object.values(verdicts.forceStating).every(verdict => verdict === Verdict.UNREAD))
+    assert.ok(Object.values(verdicts.forceKept).every(verdict => verdict === Verdict.UNREAD))
     assert.deepEqual(Object.values(verdicts.fencedControls), [Verdict.CORRECT])
   })
 })
@@ -188,7 +169,7 @@ describe('BenchReport', () => {
     const measurement = (label, verdict) => ({
       id: `force-words/${label}-1`, caseName: 'force-words', standard: label, run: 1, costUsd: 0, files: [], words: 10,
       alerts: { base: 1, head: 2 },
-      checks: { forceStating: { 'never @ archive': verdict }, ordinarySense: {}, templates: {}, fencedControls: {} },
+      checks: { forceKept: { 'never @ archive': verdict }, templates: {}, fencedControls: {} },
     })
     const report = new BenchReport({
       standards: [standard('base'), standard('head')],
@@ -197,7 +178,7 @@ describe('BenchReport', () => {
       judgeCostUsd: 1.25,
       failures: [],
     }).markdown()
-    assert.match(report, /\| Force-stating words capitalized \| 0\/1 \(1 wrong\) \| 1\/1 \|/)
+    assert.match(report, /\| Absolute rules kept absolute \| 0\/1 \(1 wrong\) \| 1\/1 \|/)
     assert.match(report, /Judge cost: 1\.25 USD\. Total cost: 1\.25 USD\./)
   })
 })
