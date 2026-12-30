@@ -1,11 +1,9 @@
 ---
 name: writing-human-instructions
-description: "Use before writing, editing, or reviewing a README, a runbook, or a guide that tells a person how to do a task. For text that a model follows, such as CLAUDE.md or SKILL.md, use instructions:writing-model-instructions."
+description: "Use before writing, editing, or reviewing a README, a runbook, or a how-to guide for people."
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/lint.sh *)
 ---
 
-# Writing Human Instructions
+A README covers what the project does, how to install and start it, and a summary of each interface. Leave out what `--help`, error messages, or config comments already say.
 
-- **Keep a README an overview:** what the project does, how to install and start it, and a summary of each interface. Leave out what `--help`, an error message, or a config comment already tells the reader.
-
-After each edit, run `${CLAUDE_SKILL_DIR}/scripts/lint.sh <absolute path>`. In the text you changed, fix each `error`, and treat each `warning` or `suggestion` as a question. Leave text that must stay verbatim.
+After each edit, run `${CLAUDE_SKILL_DIR}/scripts/lint.sh <absolute path>`. In the text you changed, fix each `error` and judge the other alerts.
