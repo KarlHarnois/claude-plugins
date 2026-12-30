@@ -1,0 +1,4 @@
+tests/instructions/fixtures/Scopes.md:1:3:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'Utilize'.
+tests/instructions/fixtures/Scopes.md:5:11:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'Utilize'.
+tests/instructions/fixtures/Scopes.md:7:3:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'Utilize'.
+tests/instructions/fixtures/Scopes.md:9:4:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'Utilize'.

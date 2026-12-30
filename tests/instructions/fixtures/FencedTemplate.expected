@@ -1,0 +1,5 @@
+tests/instructions/fixtures/FencedTemplate.md:8:5:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'utilize'.
+tests/instructions/fixtures/FencedTemplate.md:14:30:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'utilize'.
+tests/instructions/fixtures/FencedTemplate.md:28:11:error:WritingInstructions.WordyPhrase:Write 'uses' instead of 'utilizes'.
+tests/instructions/fixtures/FencedTemplate.md:45:8:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'utilize'.
+tests/instructions/fixtures/FencedTemplate.md:51:5:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'utilize'.

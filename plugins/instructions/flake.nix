@@ -43,7 +43,13 @@
     in
     {
       packages = forEachSystem (pkgs: {
-        vale = valeThatLintsNestedListsApart pkgs;
+        lint-tools = pkgs.buildEnv {
+          name = "lint-tools";
+          paths = [
+            (valeThatLintsNestedListsApart pkgs)
+            pkgs.jq
+          ];
+        };
       });
     };
 }

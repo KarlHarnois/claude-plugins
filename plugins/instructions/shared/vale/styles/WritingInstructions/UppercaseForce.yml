@@ -1,7 +1,0 @@
-extends: existence
-message: "'%s' in all capitals reads as shouting. Write it in lowercase."
-level: error
-scope: sentence
-nonword: true
-tokens:
-  - '\b(?:MUST|NEVER|SHOULD|MAY|ALWAYS|PREFER)\b'

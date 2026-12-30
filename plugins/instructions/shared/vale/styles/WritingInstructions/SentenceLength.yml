@@ -1,6 +1,0 @@
-extends: occurrence
-message: "This sentence passes 20 words. Cut what the reader does not need, split it at a clause, or move the series into a list."
-level: suggestion
-scope: sentence
-max: 20
-token: '\S+'

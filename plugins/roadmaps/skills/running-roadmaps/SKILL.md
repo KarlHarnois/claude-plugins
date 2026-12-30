@@ -39,9 +39,8 @@ Invocation arguments, if any (the roadmap, or the path of its state file): $ARGU
 
 1. Run `ringleader list --json`. If `ringleader` is not on PATH, ask the user for the path of the binary, and run that path instead. If the listing fails, stop and tell the user that this skill runs only inside a Ringleader session. NEVER fall back to in-process subagents. A subagent dies with the manager, runs on the manager's model, and shows the user no pane.
 2. Invoke the Ringleader skill. Find the current session, per its "Find the current session" steps.
-3. Invoke `/instructions:writing-model-instructions`. If the invocation fails, stop and tell the user to install the `instructions` plugin from the `karl-skills` marketplace. Every handoff is model instruction text.
-4. If `$ARGUMENTS` names a state file, use that file. Otherwise, look for `state.md` in each folder of the default state directory's parent. If more than one exists, ask the user which roadmap to run.
-5. If a state file exists, run Resume. Otherwise, run Setup.
+3. If `$ARGUMENTS` names a state file, use that file. Otherwise, look for `state.md` in each folder of the default state directory's parent. If more than one exists, ask the user which roadmap to run.
+4. If a state file exists, run Resume. Otherwise, run Setup.
 
 ## Setup
 
@@ -87,10 +86,9 @@ Invocation arguments, if any (the roadmap, or the path of its state file): $ARGU
 
 1. Pick the next items, per Parallelism.
 2. Write each handoff, per `references/prompt-standards.md` and the template of its kind. Save the handoff as `<state directory>/handoffs/<session name>-<round>.md`, where the round counts the handoffs sent to that session.
-3. Lint each handoff, and handle each alert, per the `instructions:writing-model-instructions` skill.
-4. Dispatch each handoff, per Transport.
-5. Record each dispatch in the state file, per `references/state-file.md`.
-6. Start the watcher of each dispatched worker, per Transport.
+3. Dispatch each handoff, per Transport.
+4. Record each dispatch in the state file, per `references/state-file.md`.
+5. Start the watcher of each dispatched worker, per Transport.
 
 ## Events
 

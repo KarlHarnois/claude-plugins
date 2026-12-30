@@ -1,5 +1,0 @@
-tests/instructions/model/FencedTemplate.md:8:5:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
-tests/instructions/model/FencedTemplate.md:14:30:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
-tests/instructions/model/FencedTemplate.md:28:11:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
-tests/instructions/model/FencedTemplate.md:45:8:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
-tests/instructions/model/FencedTemplate.md:51:5:warning:WritingInstructions.Hedge:'usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.

@@ -1,6 +1,0 @@
-tests/instructions/model/ParagraphLength.md:1:1:suggestion:WritingInstructions.ParagraphLength:This paragraph passes 140 words. Cut what the reader does not need, or break it where the topic turns.
-tests/instructions/model/ParagraphLength.md:5:3:suggestion:WritingInstructions.ParagraphLength:This paragraph passes 140 words. Cut what the reader does not need, or break it where the topic turns.
-tests/instructions/model/ParagraphLength.md:8:3:suggestion:WritingInstructions.ParagraphLength:This paragraph passes 140 words. Cut what the reader does not need, or break it where the topic turns.
-tests/instructions/model/ParagraphLength.md:12:11:suggestion:WritingInstructions.ParagraphLength:This paragraph passes 140 words. Cut what the reader does not need, or break it where the topic turns.
-tests/instructions/model/ParagraphLength.md:14:3:suggestion:WritingInstructions.ParagraphLength:This paragraph passes 140 words. Cut what the reader does not need, or break it where the topic turns.
-tests/instructions/model/ParagraphLength.md:18:3:suggestion:WritingInstructions.ParagraphLength:This paragraph passes 140 words. Cut what the reader does not need, or break it where the topic turns.

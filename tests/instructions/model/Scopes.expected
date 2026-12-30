@@ -1,4 +1,0 @@
-tests/instructions/model/Scopes.md:1:3:warning:WritingInstructions.Hedge:'Usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
-tests/instructions/model/Scopes.md:5:11:warning:WritingInstructions.Hedge:'Usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
-tests/instructions/model/Scopes.md:7:3:warning:WritingInstructions.Hedge:'Usually' leaves the reader to guess when the rule applies. Name the condition, or state the rule plainly.
-tests/instructions/model/Scopes.md:9:22:suggestion:WritingInstructions.ConditionLast:The condition follows the action. Write 'If C, do X', not 'Do X if C'.

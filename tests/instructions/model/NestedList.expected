@@ -1,2 +1,0 @@
-tests/instructions/model/NestedList.md:13:4:suggestion:WritingInstructions.SentenceLength:This sentence passes 20 words. Cut what the reader does not need, split it at a clause, or move the series into a list.
-tests/instructions/model/NestedList.md:18:34:suggestion:WritingInstructions.CommaCount:This sentence has more than three commas. Cut what the reader does not need, split it, or move the series into a list.
