@@ -77,3 +77,7 @@ Run these commands:
 
 Cache rules
 ===========
+
+- ```sh
+  bin/dispatch
+  ```

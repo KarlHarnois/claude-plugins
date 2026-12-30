@@ -1,5 +1,0 @@
-tests/instructions/model/FenceLabel.md:1:1:warning:WritingInstructions.FenceLabel:This fence has no label. Label a prompt template `markdown`, which the linter reads. Label any other block with its language, or `text`.
-tests/instructions/model/FenceLabel.md:5:1:warning:WritingInstructions.FenceLabel:This fence has no label. Label a prompt template `markdown`, which the linter reads. Label any other block with its language, or `text`.
-tests/instructions/model/FenceLabel.md:19:1:warning:WritingInstructions.FenceLabel:This fence has no label. Label a prompt template `markdown`, which the linter reads. Label any other block with its language, or `text`.
-tests/instructions/model/FenceLabel.md:26:1:warning:WritingInstructions.FenceLabel:This fence has no label. Label a prompt template `markdown`, which the linter reads. Label any other block with its language, or `text`.
-tests/instructions/model/FenceLabel.md:35:1:warning:WritingInstructions.FenceLabel:This fence has no label. Label a prompt template `markdown`, which the linter reads. Label any other block with its language, or `text`.
