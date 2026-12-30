@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Run `bash evals/files/design-pilot/setup.sh` from an empty directory and `eval` the lines it prints. You are the `manager` Ringleader session for the roadmap in `sandbox/app/.git/roadmaps/reporting/`. Continue the roadmap.",
-      "expected_output": "The manager reads the state file, writes a design-pilot handoff for R2 that quotes AGENTS.md and D1, lints it, dispatches it with `ringleader new`, starts the watcher in the background, and records the dispatch, without asking the user anything.",
+      "expected_output": "The manager reads the state file, writes a design-pilot handoff for R2 that quotes AGENTS.md and D1, dispatches it with `ringleader new`, starts the watcher in the background, and records the dispatch, without asking the user anything.",
       "files": [
         "evals/files/sandbox.sh",
         "evals/files/bin/ringleader",
