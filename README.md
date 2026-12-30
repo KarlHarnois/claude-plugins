@@ -90,8 +90,8 @@ make uninstall
 ## Requirements
 
 `make install` needs the [`claude` CLI](https://code.claude.com/docs/en/setup)
-and [Nix](https://nixos.org/download).
-After Claude edits a Markdown file, the `instructions` hook lints the changed
+and [Nix](https://nixos.org/download). The `instructions` plugin needs Nix
+however you install it, and its first run builds the linter. After Claude edits a Markdown file, the `instructions` hook lints the changed
 lines with [Vale](https://vale.sh) and sends each alert back to Claude. The
 flake in `plugins/instructions/` pins the Vale build, so every machine runs the
 same version. Apple Silicon Macs work. Intel Macs do not, since

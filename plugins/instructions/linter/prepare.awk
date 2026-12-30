@@ -22,7 +22,7 @@ function open_fence(line,    marker, info) {
   sub(/[ \t].*$/, "", info)
   in_fence = 1
   in_markdown_block = (info == "markdown" || info == "md")
-  if (in_markdown_block) start_block(NR)
+  if (in_markdown_block) start_block()
 }
 
 function continue_fence(line) {
@@ -31,7 +31,16 @@ function continue_fence(line) {
     if (in_markdown_block) close(block)
     return
   }
-  if (in_markdown_block) print neutralize_placeholders(strip_indent(line)) > block
+  if (in_markdown_block) print template_line(strip_indent(line)) > block
+}
+
+function template_line(line) {
+  if (opens_front_matter(line)) return ""
+  return neutralize_placeholders(line)
+}
+
+function opens_front_matter(line) {
+  return NR == fence_line + 1 && line ~ /^(---|\+\+\+)[ \t]*$/
 }
 
 function closes_fence(line,    bare) {
@@ -41,7 +50,8 @@ function closes_fence(line,    bare) {
   return substr(bare, 1, 1) == substr(fence_marker, 1, 1) && length(bare) >= length(fence_marker)
 }
 
-function start_block(fence_line) {
+function start_block() {
+  fence_line = NR
   blocks++
   block = work_dir "/" id "-" blocks ".md"
   printf "" > block
