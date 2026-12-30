@@ -1,0 +1,2 @@
+tests/instructions/fixtures/FencedFrontMatter.md:1:5:error:WritingInstructions.Semicolon:Do not use a semicolon. Split the clauses into sentences, or move the series into a list.
+tests/instructions/fixtures/FencedFrontMatter.md:8:1:error:WritingInstructions.WordyPhrase:Write 'use' instead of 'Utilize'.

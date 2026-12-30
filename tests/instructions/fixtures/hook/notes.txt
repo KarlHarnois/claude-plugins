@@ -1,1 +1,1 @@
-See "edited.md"; utilize it.
+Stop; utilize README.md
