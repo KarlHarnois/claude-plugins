@@ -10,7 +10,7 @@ named `karl-plugins`.
 | `instructions` | none, only a hook that lints Markdown edits | none | none |
 | `prs` | `creating-prs`, `describing-prs`, `reviewing-prs`, `refining-prs` | `reviewer` | none |
 | `wikis` | `building-discovery-wikis` | `surface-crawler` | none |
-| `roadmaps` | `running-roadmaps`, `presenting-decisions` | none | `prs` |
+| `roadmaps` | `presenting-decisions` | none | none |
 | `summaries` | `summarizing` | none | none |
 
 ## Installation on your own machine
