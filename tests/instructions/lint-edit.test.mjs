@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const HOOK = fileURLToPath(new URL('../../plugins/instructions/hooks/lint-edit.sh', import.meta.url))
 const FIXTURES = new URL('./fixtures/', import.meta.url)
+const STUB_NIX_DIRECTORY = fileURLToPath(new URL('bin', FIXTURES))
 const PASSED = 0
 const USER_ERROR = 1
 const MODEL_ALERT = 2
@@ -71,7 +72,7 @@ describe('lint-edit hook', () => {
   })
 
   test('shows the user a linter that cannot start', () => {
-    const { status, stderr } = new EditedFile('hook/edited.md', { TMPDIR: '/nonexistent' }).afterCreate()
+    const { status, stderr } = new EditedFile('hook/edited.md', { PATH: `${STUB_NIX_DIRECTORY}:${process.env.PATH}` }).afterCreate()
     assert.equal(status, USER_ERROR)
     assert.notEqual(stderr, '')
   })
