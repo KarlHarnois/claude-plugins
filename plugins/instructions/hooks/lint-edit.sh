@@ -3,7 +3,6 @@ set -eu
 
 EXIT_SHOW_ALERTS_TO_MODEL=2
 EXIT_SHOW_ERROR_TO_USER=1
-LINTER_RAN_WITH_ALERTS=1
 
 mentions_markdown() {
   case $1 in
@@ -21,12 +20,6 @@ is_markdown() {
 
 query_payload() {
   printf '%s' "$PAYLOAD" | "$JQ" -r "$@"
-}
-
-lint_file() {
-  status=0
-  "$LINTER_DIR/lint.sh" "$1" || status=$?
-  [ "$status" -le "$LINTER_RAN_WITH_ALERTS" ] || exit "$EXIT_SHOW_ERROR_TO_USER"
 }
 
 keep_changed_lines() {
@@ -49,13 +42,14 @@ mentions_markdown "$PAYLOAD" || exit 0
 
 HOOKS_DIR=$(cd "${0%/*}" && pwd -P)
 LINTER_DIR=$HOOKS_DIR/../linter
-TOOLS=$("$LINTER_DIR/build-tools.sh") || exit "$EXIT_SHOW_ERROR_TO_USER"
-JQ=$TOOLS/bin/jq
+LINT_TOOLS=$("$LINTER_DIR/build-tools.sh") || exit "$EXIT_SHOW_ERROR_TO_USER"
+export LINT_TOOLS
+JQ=$LINT_TOOLS/bin/jq
 
 FILE=$(query_payload '.tool_input.file_path')
 is_markdown "$FILE" || exit 0
 
-ALERTS=$(lint_file "$FILE")
+ALERTS=$("$LINTER_DIR/lint.sh" "$FILE") || exit "$EXIT_SHOW_ERROR_TO_USER"
 NEW_ALERTS=$(printf '%s\n' "$ALERTS" | keep_changed_lines "$FILE")
 [ -n "$NEW_ALERTS" ] || exit 0
 
