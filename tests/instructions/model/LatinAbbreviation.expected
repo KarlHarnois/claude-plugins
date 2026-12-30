@@ -1,4 +1,0 @@
-tests/instructions/model/LatinAbbreviation.md:1:34:error:WritingInstructions.LatinAbbreviation:Write 'for example' instead of 'e.g.'.
-tests/instructions/model/LatinAbbreviation.md:3:33:error:WritingInstructions.LatinAbbreviation:Write 'that is' instead of 'i.e.'.
-tests/instructions/model/LatinAbbreviation.md:5:14:error:WritingInstructions.LatinAbbreviation:Write 'versus' instead of 'vs'.
-tests/instructions/model/LatinAbbreviation.md:7:14:error:WritingInstructions.LatinAbbreviation:Write 'versus' instead of 'vs.'.

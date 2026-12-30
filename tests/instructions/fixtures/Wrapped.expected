@@ -1,0 +1,3 @@
+tests/instructions/fixtures/Wrapped.md:1:15:error:WritingInstructions.WordyPhrase:Write 'to' instead of 'in order to'.
+tests/instructions/fixtures/Wrapped.md:4:11:error:WritingInstructions.WordyPhrase:Write 'can' instead of 'is able to'.
+tests/instructions/fixtures/Wrapped.md:7:31:error:WritingInstructions.OpenList:'etc.' leaves the list open. Write the full list, or name the property every item shares.

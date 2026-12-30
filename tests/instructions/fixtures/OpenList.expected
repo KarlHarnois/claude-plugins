@@ -1,0 +1,1 @@
+tests/instructions/fixtures/OpenList.md:1:30:error:WritingInstructions.OpenList:'etc.' leaves the list open. Write the full list, or name the property every item shares.

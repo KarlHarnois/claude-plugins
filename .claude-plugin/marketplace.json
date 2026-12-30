@@ -13,7 +13,7 @@
     {
       "name": "instructions",
       "source": "./plugins/instructions",
-      "description": "Short writing guidance and a Vale linter for model and human instruction text"
+      "description": "A hook that lints each Markdown edit with Vale"
     },
     {
       "name": "prs",

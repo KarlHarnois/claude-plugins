@@ -1,6 +1,6 @@
 # Prompt standards
 
-**Every handoff follows these standards, and each template applies them.** A handoff is model instruction text, so the `instructions:writing-model-instructions` standard binds it too.
+**Every handoff follows these standards, and each template applies them.**
 
 ## The handoff stands alone
 

@@ -1,6 +1,0 @@
-extends: occurrence
-message: "This sentence has more than three commas. Cut what the reader does not need, split it, or move the series into a list."
-level: suggestion
-scope: sentence
-max: 3
-token: ','

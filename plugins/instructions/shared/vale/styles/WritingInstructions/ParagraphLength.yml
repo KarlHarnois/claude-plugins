@@ -1,6 +1,0 @@
-extends: occurrence
-message: "This paragraph passes 140 words. Cut what the reader does not need, or break it where the topic turns."
-level: suggestion
-scope: [paragraph, heading, list, blockquote, table]
-max: 140
-token: '\S+'

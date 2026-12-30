@@ -1,13 +1,12 @@
 {
   "name": "roadmaps",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Run a roadmap as its engineering manager through Ringleader worker sessions, and present its decisions to the owner",
   "author": {
     "name": "Karl Rivest Harnois"
   },
   "repository": "https://github.com/KarlHarnois/skills",
   "dependencies": [
-    "prs",
-    "instructions"
+    "prs"
   ]
 }
