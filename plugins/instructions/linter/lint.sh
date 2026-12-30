@@ -2,6 +2,7 @@
 set -eu
 
 EXIT_FILE_MISSING=4
+VALE_FOUND_ALERTS=1
 
 fail() {
   echo "instructions lint: $2" >&2
@@ -39,14 +40,14 @@ run_vale_on_copies() {
   set -e
   awk -f "$LINTER_DIR/remap.awk" "$WORK_DIR/map" "$WORK_DIR/alerts" | sort -s -t: -k1,1 -k2,2n -k3,3n
   awk -f "$LINTER_DIR/remap.awk" "$WORK_DIR/map" "$WORK_DIR/errors" >&2
-  return "$vale_status"
+  [ "$vale_status" -le "$VALE_FOUND_ALERTS" ] || return "$vale_status"
 }
 
 LINTER_DIR=$(cd "${0%/*}" && pwd -P)
 TAB=$(printf '\t')
 
 require_files "$@"
-TOOLS=$("$LINTER_DIR/build-tools.sh")
+TOOLS=${LINT_TOOLS:-$("$LINTER_DIR/build-tools.sh")}
 
 WORK_DIR=$(mktemp -d)
 trap 'rm -rf "$WORK_DIR"' EXIT
