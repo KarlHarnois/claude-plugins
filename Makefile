@@ -20,7 +20,7 @@ INSTRUCTIONS_FIXTURES := tests/instructions/fixtures
 
 define expect_lint_exit
 @$(2) >/dev/null 2>&1; status=$$?; \
-[ $$status -eq $(1) ] || { echo "lint.sh exited $$status, expected $(1): $(3)"; exit 1; }
+[ $$status -eq $(1) ] || { echo "$(3): exited $$status, expected $(1)"; exit 1; }
 endef
 
 install: lint-tools
