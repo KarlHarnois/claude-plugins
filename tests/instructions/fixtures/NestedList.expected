@@ -1,0 +1,2 @@
+tests/instructions/fixtures/NestedList.md:1:9:error:WritingInstructions.Semicolon:Do not use a semicolon. Split the clauses into sentences, or move the series into a list.
+tests/instructions/fixtures/NestedList.md:2:9:error:WritingInstructions.Semicolon:Do not use a semicolon. Split the clauses into sentences, or move the series into a list.
