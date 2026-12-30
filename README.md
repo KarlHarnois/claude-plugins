@@ -9,17 +9,10 @@ named `karl-plugins`. They are grouped by area into plugins under
 | --- | --- | --- | --- |
 | `clean-code` | `writing-clean-code` | none | none |
 | `instructions` | none, only a hook that lints Markdown edits | none | none |
-| `prs` | the four PR skills listed below | `reviewer` | none |
+| `prs` | `creating-prs`, `describing-prs`, `reviewing-prs`, `refining-prs` | `reviewer` | none |
 | `wikis` | `building-discovery-wikis` | `surface-crawler` | none |
 | `roadmaps` | `running-roadmaps`, `presenting-decisions` | none | `prs` |
 | `summaries` | `summarizing` | none | none |
-
-The `prs` plugin ships these skills:
-
-- `creating-prs`
-- `describing-prs`
-- `reviewing-prs`
-- `refining-prs`
 
 Claude Code installs a plugin's dependencies with the plugin. It prefixes
 every skill and agent with its plugin name. The `reviewing-prs` skill runs as
