@@ -2,8 +2,7 @@
 
 My collection of coding assistant skills and hooks, published as a
 [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces)
-named `karl-plugins`. They are grouped by area into plugins under
-`plugins/`, so a repository enables only the areas it needs.
+named `karl-plugins`.
 
 | Plugin | Skills | Agents | Depends on |
 | --- | --- | --- | --- |
