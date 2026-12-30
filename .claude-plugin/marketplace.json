@@ -28,7 +28,7 @@
     {
       "name": "roadmaps",
       "source": "./plugins/roadmaps",
-      "description": "Run a roadmap as its engineering manager through Ringleader worker sessions, and present its decisions to the owner"
+      "description": "Present the rmap decisions that wait on the owner, and record the owner's answers"
     },
     {
       "name": "summaries",
