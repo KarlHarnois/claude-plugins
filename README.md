@@ -1,8 +1,8 @@
-# Skills
+# Claude Plugins
 
-My collection of coding assistant skills, published as a
+My collection of coding assistant skills and hooks, published as a
 [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces)
-named `karl-skills`. The skills are grouped by area into plugins under
+named `karl-plugins`. They are grouped by area into plugins under
 `plugins/`, so a repository enables only the areas it needs.
 
 | Plugin | Skills | Agents | Depends on |
@@ -33,12 +33,12 @@ plugins the repository needs under `enabledPlugins`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "karl-skills": {
-      "source": { "source": "github", "repo": "KarlHarnois/skills" }
+    "karl-plugins": {
+      "source": { "source": "github", "repo": "KarlHarnois/claude-plugins" }
     }
   },
   "enabledPlugins": {
-    "clean-code@karl-skills": true
+    "clean-code@karl-plugins": true
   }
 }
 ```
@@ -69,7 +69,7 @@ To release a plugin:
 make install
 ```
 
-This registers this checkout as the `karl-skills` marketplace and installs
+This registers this checkout as the `karl-plugins` marketplace and installs
 every plugin at user scope. Claude Code reads the plugins from this checkout,
 so edits take effect at the next session start or after `/reload-plugins`.
 

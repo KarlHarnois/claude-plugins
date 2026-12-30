@@ -6,7 +6,7 @@ REPO_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 CLAUDE_HOME := $(HOME)/.claude
 CLAUDE := CLAUDE_CONFIG_DIR="$(CLAUDE_HOME)" claude
 
-MARKETPLACE := karl-skills
+MARKETPLACE := karl-plugins
 PLUGINS_SOURCE := $(REPO_ROOT)plugins
 PLUGINS := $(shell find "$(PLUGINS_SOURCE)" -mindepth 1 -maxdepth 1 -type d -exec basename {} \;)
 
